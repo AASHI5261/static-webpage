@@ -1,20 +1,11 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: "/static-webpage",
   images: {
     unoptimized: true,
-  },
-  experimental: {
-    turbopackPluginRuntimeStrategy: "workerThreads",
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
