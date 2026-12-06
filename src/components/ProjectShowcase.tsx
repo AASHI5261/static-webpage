@@ -21,7 +21,7 @@ export function ProjectShowcase() {
       <div
         role="tablist"
         aria-label="Filter projects by category"
-        className="mb-8 flex flex-wrap gap-2"
+        className="mb-6 flex flex-wrap gap-2 sm:mb-8"
       >
         {FILTERS.map((filter) => {
           const isActive = activeFilter === filter;
@@ -32,7 +32,7 @@ export function ProjectShowcase() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(filter)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
+              className={`min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
                 isActive
                   ? "border-accent bg-accent-soft text-accent"
                   : "border-border bg-surface text-muted hover:border-accent/40 hover:text-foreground"
@@ -44,23 +44,25 @@ export function ProjectShowcase() {
         })}
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
         {visibleProjects.map((project, index) => {
           const isExpanded = expandedId === project.id;
           return (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/40"
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/40 sm:p-6"
             >
-              <div>
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-accent">
+              <div className="min-w-0">
+                <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+                  <span className="truncate font-mono text-xs text-accent">
                     0{index + 1} / {project.category}
                   </span>
-                  <span className="font-mono text-xs text-muted">{project.year}</span>
+                  <span className="shrink-0 font-mono text-xs text-muted">
+                    {project.year}
+                  </span>
                 </div>
 
-                <h3 className="text-xl font-semibold tracking-tight text-foreground">
+                <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                   {project.title}
                 </h3>
 
@@ -68,7 +70,7 @@ export function ProjectShowcase() {
                   {project.summary}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
@@ -85,7 +87,7 @@ export function ProjectShowcase() {
                       Architecture &amp; Impact
                     </p>
                     <p className="mt-1.5 text-foreground/90">{project.architecture}</p>
-                    <ul className="mt-3 space-y-1.5 list-disc pl-4">
+                    <ul className="mt-3 list-disc space-y-1.5 pl-4">
                       {project.highlights.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -94,14 +96,14 @@ export function ProjectShowcase() {
                 )}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 sm:mt-6">
                 <button
                   type="button"
                   onClick={() =>
                     setExpandedId((prev) => (prev === project.id ? null : project.id))
                   }
                   aria-expanded={isExpanded}
-                  className="font-mono text-xs text-accent hover:underline cursor-pointer"
+                  className="py-1 font-mono text-xs text-accent hover:underline cursor-pointer"
                 >
                   {isExpanded ? "Hide notes −" : "Architecture notes +"}
                 </button>
@@ -111,7 +113,7 @@ export function ProjectShowcase() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="py-1 text-muted transition-colors hover:text-foreground"
                   >
                     Source ↗
                   </a>
@@ -120,7 +122,7 @@ export function ProjectShowcase() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground transition-colors hover:text-accent"
+                      className="py-1 text-foreground transition-colors hover:text-accent"
                     >
                       Live Demo ↗
                     </a>

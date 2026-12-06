@@ -32,7 +32,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(nextTheme)}
       aria-label={`Switch to ${nextTheme} mode`}
-      className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-mono text-muted transition-colors hover:border-accent/50 hover:text-foreground cursor-pointer"
+      className="inline-flex h-10 sm:h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-mono text-muted transition-colors hover:border-accent/50 hover:text-foreground cursor-pointer"
     >
       <span
         aria-hidden="true"

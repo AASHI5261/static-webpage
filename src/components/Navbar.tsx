@@ -17,12 +17,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#"
-          className="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-foreground"
+          onClick={() => setMobileOpen(false)}
+          className="flex shrink-0 items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-foreground"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-accent/40 bg-accent-soft text-xs text-accent">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-accent/40 bg-accent-soft text-xs text-accent">
             A
           </span>
           <span>{PROFILE.handle}</span>
@@ -40,14 +41,14 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-border bg-surface px-3 text-xs font-mono text-foreground md:hidden cursor-pointer"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-surface px-3.5 text-xs font-mono text-foreground transition-colors hover:border-accent/50 md:hidden cursor-pointer"
           >
             {mobileOpen ? "Close" : "Menu"}
           </button>
@@ -57,17 +58,20 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile"
-          className="border-t border-border bg-surface px-6 py-4 md:hidden"
+          className="border-t border-border bg-surface px-4 py-3 sm:px-6 md:hidden"
         >
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-1 text-sm text-muted transition-colors hover:text-foreground"
+                  className="flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span aria-hidden="true" className="font-mono text-xs text-muted/60">
+                    →
+                  </span>
                 </a>
               </li>
             ))}

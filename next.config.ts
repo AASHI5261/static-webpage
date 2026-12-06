@@ -1,11 +1,24 @@
 
 import type { NextConfig } from "next";
 
+const isGithubActions = process.env.GITHUB_ACTIONS === "true";
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/static-webpage",
+  ...(isGithubActions ? { basePath: "/static-webpage" } : {}),
   images: {
     unoptimized: true,
+  },
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 
